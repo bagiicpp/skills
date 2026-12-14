@@ -9,12 +9,12 @@ An orchestrator scopes the task, creates a dedicated branch, delegates cohesive 
 Install from this GitHub repository with the [skills CLI](https://skills.sh/):
 
 ```sh
-npx skills add bagiicpp/build-with-agents
+npx skills add bagiicpp/skills --skill build-with-agents
 ```
 
 Follow the CLI prompts to select your agent and installation scope. The CLI requires Node.js/npm; the skill itself has no runtime dependencies.
 
-Alternatively, copy this repository into your agent's supported skills location as a directory named `build-with-agents`.
+Alternatively, copy this folder into your agent's supported skills location as a directory named `build-with-agents`.
 
 ## Use
 
@@ -76,10 +76,10 @@ This is a portable instruction-based skill, not a delegation engine. It does not
 
 Call ceilings are workflow rules, not runtime-enforced token or monetary quotas. Two calls can still consume substantial usage, and adherence depends on the host and model.
 
-## Repository layout
+## Folder layout
 
 ```text
-.
+build-with-agents/
 ├── README.md
 ├── SKILL.md                  # Instructions loaded by the agent
 ├── references/
