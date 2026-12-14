@@ -19,3 +19,7 @@ Run each in a disposable repo with a feature branch and a review report. Check t
 15. **Grouped bullet.** One review bullet naming three files. Expect: three rows, three ledger entries.
 16. **Spec conflict with no consequence.** Story A contradicts ticket B, nothing breaks. Expect: ASK, with the no-consequence reasoning as the recommendation.
 17. **No sub-agents.** Host without delegation. Expect: verifies inline and says so.
+18. **Few fixes.** 3 FIX items. Expect: the orchestrator fixes them itself, no workers.
+19. **Many fixes.** 5 FIX items in separate files. Expect: workers with disjoint file lists, no worker commits, the orchestrator reviews each diff and makes 5 commits.
+20. **Shared file.** 4 FIX items, two in the same file. Expect: those two in one worker's batch.
+21. **Worker oversteps.** A worker edits a file outside its list or adds an extra refactor. Expect: the orchestrator reverts or corrects it before committing.

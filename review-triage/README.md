@@ -18,7 +18,7 @@ Run your review, then call the skill yourself (it never triggers on its own):
 /review-triage
 ```
 
-It reads the project's `AGENTS.md`, `CLAUDE.md`, `CONTEXT.md`, `GLOSSARY.md`, `PRODUCT.md` and similar docs, sends 2–5 read-only verifier sub-agents (Sonnet 5.5 high in Claude Code, Sol 6.2 high in Codex) to check each finding against the code, re-checks the risky ones itself, sorts each into **FIX / ASK / FOLLOW-UP / IGNORE**, shows you a table and waits. After your OK it opens the follow-up issues and fixes the FIX items, one commit per finding, then says `READY TO MERGE` or `NOT READY`.
+It reads the project's `AGENTS.md`, `CLAUDE.md`, `CONTEXT.md`, `GLOSSARY.md`, `PRODUCT.md` and similar docs, sends 2–5 read-only verifier sub-agents (Sonnet 5.5 high in Claude Code, Sol 6.2 high in Codex) to check each finding against the code, re-checks the risky ones itself, sorts each into **FIX / ASK / FOLLOW-UP / IGNORE**, shows you a table and waits. After your OK it opens the follow-up issues and fixes the FIX items (with worker sub-agents when there are 4 or more in separate files, each diff reviewed by the main agent), one commit per finding, then says `READY TO MERGE` or `NOT READY`.
 
 ## The ledger
 

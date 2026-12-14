@@ -72,11 +72,11 @@ Stop and wait for the user's OK. They may approve part of it ("fix 1 and 3, make
 
 1. Write every decision into the ledger, with the current HEAD sha: FIX, IGNORE, INVALID, FOLLOW-UP, and the user's answer to each ASK.
 2. **Follow-ups**: one GitHub issue each, with the finding, where it is, and why it was deferred. Run `gh issue list --search "<key words>" --state all` first and reuse an existing issue instead of opening a duplicate. Record the issue number in the ledger. Without `gh` or a GitHub remote, output ready-to-paste issue text instead.
-3. **Fixes**: before the first edit, check that `git status` has no unrelated changes and that you are not on the default branch; if either fails, ask. Then, for each FIX in turn:
-   - make the smallest change that removes the consequence;
-   - add or update a test when the fix changes behaviour;
-   - stage only that fix's files and commit, with a message that names the finding;
-   - put the commit sha in the ledger.
+3. **Fixes**: before the first edit, check that `git status` has no unrelated changes and that you are not on the default branch; if either fails, ask. Each fix is the smallest change that removes the consequence, with a test added or updated when it changes behaviour.
+   - **Up to 3 FIX items, or fixes that share files**: make them yourself.
+   - **4 or more FIX items in separate files**: hand them to **worker** sub-agents, same model rule as the verifiers. Give each worker a batch of fixes whose files no other worker touches, with the finding, the verifier's evidence and consequence, the context file paths, and the exact files it may edit. Workers edit only those files and never commit, stage, switch branches or spawn agents. Fixes that share files stay in one worker's batch.
+   - **Review every worker diff yourself** against its finding: it removes the named consequence, stays inside its files, and adds nothing else. Correct it yourself, or send it back once with what is wrong.
+   - **Commit one finding at a time**, yourself: stage only that fix's files (or hunks), commit with a message that names the finding, and put the commit sha in the ledger.
 4. Run the project's own checks (the scripts in `package.json`, `Makefile` or similar, or whatever `AGENTS.md` names). Report the real output, including failures.
 
 ## 7. Verdict
