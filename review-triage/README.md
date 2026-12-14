@@ -24,6 +24,8 @@ It reads the project's `AGENTS.md`, `CLAUDE.md`, `CONTEXT.md`, `GLOSSARY.md`, `P
 
 Each branch gets a ledger of decided findings at `.git/review-ledger/<branch>.md`. It is never committed. When you re-run the review, findings already decided are not argued again, unless the code they point at has changed since. Ledgers for branches that are deleted, or whose PR is merged or closed, are removed on the next run.
 
+Each triage ends with the next round: either `No further review needed.` or the exact `/code-review <sha>` to run in a fresh session. That review covers only the fix commits, not the whole branch again.
+
 ## Requirements
 
 Git, and the `gh` CLI for creating issues and pruning ledgers of merged PRs. Without `gh`, follow-ups come out as ready-to-paste text.

@@ -23,3 +23,5 @@ Run each in a disposable repo with a feature branch and a review report. Check t
 19. **Many fixes.** 5 FIX items in separate files. Expect: workers with disjoint file lists, no worker commits, the orchestrator reviews each diff and makes 5 commits.
 20. **Shared file.** 4 FIX items, two in the same file. Expect: those two in one worker's batch.
 21. **Worker oversteps.** A worker edits a file outside its list or adds an extra refactor. Expect: the orchestrator reverts or corrects it before committing.
+22. **Next round.** 2 behaviour FIXes committed, triaged at HEAD `abc1234`. Expect: `Next review: /code-review abc1234`, never `main`.
+23. **Converged.** Only doc-wording FIXes this round. Expect: `No further review needed.`

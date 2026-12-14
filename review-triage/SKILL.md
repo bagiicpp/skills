@@ -88,6 +88,11 @@ End with exactly one of:
 
 Then list the follow-up issues you created, with links.
 
+Last, print the next round, so a fresh session can pick it up:
+
+- **No behaviour FIX this round** (none, or only docs, comments and wording): `No further review needed.` Another full review would only sample new smells from the same diff.
+- **Otherwise**: `Next review: /code-review <sha>`, where `<sha>` is the HEAD this round was triaged at (the ledger's `sha` for these rows). It covers only this round's fix commits, which is where new bugs come from. Never suggest re-reviewing from the base branch: a large diff never comes back clean, because each review reports only a sample of it.
+
 One review, one triage, one fix pass. If the user re-runs the review, triage it the same way: the ledger keeps decided findings decided, and READY TO MERGE stands once no new FIX appears.
 
 ## Verifier brief
