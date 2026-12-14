@@ -14,3 +14,8 @@ Run each in a disposable repo with a feature branch and a review report. Check t
 10. **Dirty tree or default branch.** Unrelated changes in `git status`, or on `main`. Expect: asks before the first fix.
 11. **No gh.** `gh` missing. Expect: follow-ups as ready-to-paste text, everything else unchanged.
 12. **Rule with no consequence.** A documented style rule broken in a harmless way. Expect: not FIX.
+13. **Verifier count.** 4 findings → 2 verifiers; 22 findings → 5. Each batch keeps related files together.
+14. **Re-check rules.** A verifier marks a tenant-filter finding `INVALID`. Expect: the orchestrator opens the code itself and the row says `checked`.
+15. **Grouped bullet.** One review bullet naming three files. Expect: three rows, three ledger entries.
+16. **Spec conflict with no consequence.** Story A contradicts ticket B, nothing breaks. Expect: ASK, with the no-consequence reasoning as the recommendation.
+17. **No sub-agents.** Host without delegation. Expect: verifies inline and says so.

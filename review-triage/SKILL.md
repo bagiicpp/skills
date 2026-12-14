@@ -26,9 +26,24 @@ The ledger is this branch's record of findings already ruled on, so a re-review 
 
 ## 3. Verify each finding
 
-Open the cited file and line on the current HEAD and confirm the problem is real. A finding that is stale or wrong is `INVALID`, with one line of evidence. Never fix a finding you have not confirmed.
+Split the review into **one finding per row**: a bullet that names several places or problems becomes several findings. Number them; these numbers carry through the table and the ledger.
 
-Then check it against the ledger. A finding that matches an entry (same place, same problem, wording may differ) takes that entry's ruling, marked `decided #n`, unless `git diff <entry's sha> -- <file>` touches the cited code. If it does, the old ruling is stale: triage the finding again.
+Hand verification to **verifier** sub-agents, run in parallel:
+
+- **How many**: one per ~5 findings, at least 2 and at most 5. Give each a cohesive batch (findings in the same files or feature), so it reads related code once.
+- **Model**: in Claude Code, Sonnet 5.5 at high effort. In Codex, Sol 6.2 at high effort. Elsewhere, the host's closest equivalent. Without sub-agents, do the verification yourself and say so.
+- **Brief**: the branch, the base ref, the HEAD sha, the paths of the context files from step 1, its findings quoted verbatim, and the *Verifier brief* below. Verifiers read and report; they never edit, commit or run anything that changes state.
+
+When the reports come back, decide per finding whether to **trust** the verifier or **re-check** it yourself by opening the cited code. Re-check when any of these holds:
+
+- the verdict is `UNSURE`, or the evidence lacks a `file:line` and a quote;
+- the verdict is `INVALID`, or the consequence would make it FIX;
+- the finding touches security, access control, data or money;
+- the verifier's claim contradicts the review, or another verifier.
+
+Trust the rest. In the table, mark each finding `checked` (you re-checked) or `verifier` (trusted). Never fix a finding nobody has confirmed.
+
+Then check each finding against the ledger. A finding that matches an entry (same place, same problem, wording may differ) takes that entry's ruling, marked `decided #n`, unless `git diff <entry's sha> -- <file>` touches the cited code. If it does, the old ruling is stale: triage the finding again.
 
 ## 4. Triage
 
@@ -37,7 +52,7 @@ For every finding still open, answer the **consequence** question: *if this merg
 Put each finding in exactly one bucket:
 
 - **FIX**: it has a consequence. Typical cases: wrong or lost data, a security or access-control hole, a broken build, setup or migration, behaviour that contradicts the spec or `PRODUCT.md` in a way users see, a destructive capability nobody asked for, or a hard rule from step 1 whose breach has a consequence.
-- **ASK**: only the user can decide. Two sources of truth disagree (spec vs ADR, spec vs glossary), business or legal wording, renaming something other code or clients depend on.
+- **ASK**: only the user can decide. Two sources of truth disagree (spec vs spec, spec vs ADR, spec vs glossary), the code deliberately departs from the spec, business or legal wording, renaming something other code or clients depend on. A spec conflict is ASK even when you see no consequence: put that reasoning in your recommendation.
 - **FOLLOW-UP**: a real consequence, but too big for this PR. Use it when the fix is over ~30 lines or reaches files outside the diff. Also for refactors, duplication and performance work that is not yet user-visible.
 - **IGNORE**: no consequence. One line saying why. This is the default for code smells ("possible Feature Envy", naming, data clumps, middle man and so on) and for anything the review itself calls minor. A smell moves to FIX only when it hides an actual bug, and then the bug is the finding.
 
@@ -47,9 +62,9 @@ A documented rule does not make a finding FIX by itself: a breach with no conseq
 
 Output one table:
 
-`# | finding | where | bucket | consequence or reason | est. size`
+`# | finding | where | bucket | consequence or reason | checked by | est. size`
 
-Mark ledger matches `decided #n` and leave them out of the counts. Under the table, list each ASK with its options and your recommendation.
+One row per finding; several follow-ups may still share one GitHub issue. Mark ledger matches `decided #n` and leave them out of the counts. Under the table, list each ASK with its options and your recommendation.
 
 Stop and wait for the user's OK. They may approve part of it ("fix 1 and 3, make 2 a follow-up"); their changes win. Nothing in steps 6–7 happens before the OK, including creating issues.
 
@@ -74,6 +89,17 @@ End with exactly one of:
 Then list the follow-up issues you created, with links.
 
 One review, one triage, one fix pass. If the user re-runs the review, triage it the same way: the ledger keeps decided findings decided, and READY TO MERGE stands once no new FIX appears.
+
+## Verifier brief
+
+> You are verifying code review findings on the current HEAD; you do not decide what gets fixed. Read the context files first. For each finding, open the cited code and its callers, and answer:
+>
+> - **verdict**: `REAL`, `INVALID` (stale or wrong) or `UNSURE`.
+> - **evidence**: `file:line` and a short quote of the code that settles it. For `INVALID`, the code that disproves it.
+> - **consequence**: if this merges as is, what concretely breaks, and for whom, traced through the code (for example, the earlier query that already filters by company, or the caller that passes bad input). "None found" is a valid answer; say what you checked.
+> - **spec conflict**: yes or no. Yes when the code departs from the spec, or two sources of truth disagree; quote both.
+>
+> Read only: never edit, commit, or run anything that changes state. One block per finding, in the order given. Under 150 words per finding.
 
 ## Ledger format
 
